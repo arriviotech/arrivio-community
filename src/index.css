@@ -1,68 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
+
+@theme {
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+}
+
+/* ── CSS variables: dark mode (default) ───────── */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg-primary:     #000000;
+  --bg-surface:     #000000;
+  --bg-surface-alt: #000000;
+  --bg-card:        #18181b;
+  --bg-card-hover:  #222226;
+  --bg-white-sec:   #000000;
+  --text-primary:   #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted:     #9ca3af;
+  --text-subtle:    #6b7280;
+  --border:         rgba(255,255,255,0.08);
+  --border-strong:  rgba(255,255,255,0.18);
+  --accent:         #f1d45c;
+  --accent-hover:   #ffe580;
+  --accent-text:    #000000;
+  --accent-soft:    rgba(241,212,92,0.10);
+  --accent-border:  rgba(241,212,92,0.20);
+  --accent-glow:    rgba(241,212,92,0.18);
+  --accent-strong:  #ffe580;
+  --shadow-color:   rgba(0,0,0,0.5);
+  --navbar-bg:      rgba(0,0,0,0.7);
+  --stars-opacity:  1;
+  --section-white:  #000000;
+  --section-gray:   #000000;
+  --card-text:      #ffffff;
+  --input-bg:       rgba(255,255,255,0.05);
+  --input-border:   rgba(255,255,255,0.1);
+  --scrollbar-thumb:#333333;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* ── CSS variables: light mode ────────────────── */
+[data-theme="light"] {
+  --bg-primary:     #f5f5f0;
+  --bg-surface:     #ffffff;
+  --bg-surface-alt: #f0f0eb;
+  --bg-card:        #ffffff;
+  --bg-card-hover:  #f9f9f7;
+  --bg-white-sec:   #ffffff;
+  --text-primary:   #0a0a0a;
+  --text-secondary: #374151;
+  --text-muted:     #6b7280;
+  --text-subtle:    #9ca3af;
+  --border:         rgba(0,0,0,0.08);
+  --border-strong:  rgba(0,0,0,0.15);
+  --accent:         #b8860b;
+  --accent-hover:   #9a7209;
+  --accent-text:    #ffffff;
+  --accent-soft:    rgba(184,134,11,0.12);
+  --accent-border:  rgba(184,134,11,0.24);
+  --accent-glow:    rgba(184,134,11,0.18);
+  --accent-strong:  #9a7209;
+  --shadow-color:   rgba(0,0,0,0.15);
+  --navbar-bg:      rgba(245,245,240,0.85);
+  --stars-opacity:  0;
+  --section-white:  #ffffff;
+  --section-gray:   #f5f5f0;
+  --card-text:      #0a0a0a;
+  --input-bg:       rgba(0,0,0,0.04);
+  --input-border:   rgba(0,0,0,0.1);
+  --scrollbar-thumb:#cccccc;
 }
-a:hover {
-  color: #535bf2;
+
+html { scroll-behavior: auto; }
+
+:root {
+  --app-scale: 0.9;
+}
+
+/* Scale the entire UI to 80% */
+@supports (zoom: 1) {
+  html { zoom: var(--app-scale); }
+}
+@supports not (zoom: 1) {
+  #root {
+    transform: scale(var(--app-scale));
+    transform-origin: top left;
+    width: 125%;
+    min-height: 125vh;
+  }
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', sans-serif; }
+
+/* ── Light mode: star field hidden ─────────────── */
+[data-theme="light"] [data-slot="stars-background"] {
+  background: transparent !important;
+}
+[data-theme="light"] [data-slot="star-layer"] {
+  opacity: 0 !important;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.transition-soft { transition: all 0.3s ease-in-out; }
+
+.theme-toggle {
+  width: 44px; height: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  position: relative;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
 }
-button:hover {
-  border-color: #646cff;
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.3s ease, background 0.3s ease;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.theme-toggle.is-light .theme-toggle-knob {
+  transform: translateX(20px);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,::before,::after {
+    animation-delay: -1ms !important; animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+    transition-duration: 0s !important; transition-delay: 0s !important;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+}
+
+.pause-on-hover:hover { animation-play-state: paused; }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

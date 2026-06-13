@@ -1,0 +1,250 @@
+/* MemberDirectoryCard.css - UIverse Inspired Reveal Card */
+
+.card-uiverse {
+  width: 100%;
+  aspect-ratio: 1/1.2;
+  background: rgba(12, 13, 13, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-uiverse:hover {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(12, 13, 13, 0.85);
+  transform: scale(1.02);
+  border-color: rgba(241, 212, 92, 0.3);
+  box-shadow: 0 20px 60px rgba(241, 212, 92, 0.1);
+}
+
+/* Central Sliding Logo */
+.card-uiverse .uiverse-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.card-uiverse:hover .uiverse-content {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-uiverse .logo-row {
+  height: 48px;
+  position: relative;
+  width: 48px;
+  /* Narrow initially */
+  overflow: hidden;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+  /* Removing top shift */
+}
+
+.card-uiverse:hover .logo-row {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 48px;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-uiverse .logo1 {
+  height: 48px;
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  /* Subtle glass instead of gaudy yellow */
+  border: 1px solid rgba(241, 212, 92, 0.25);
+  border-radius: 14px;
+  color: #f1d45c;
+  /* Gold text */
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -1px;
+  transition: all 0.4s ease-out;
+}
+
+.card-uiverse:hover .logo1 {
+  opacity: 0;
+  /* Initials gone on hover */
+}
+
+.card-uiverse .logo2 {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 800;
+  color: #f1d45c;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Slower return */
+}
+
+.card-uiverse:hover .logo2 {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Smoother Reveal Container using Grid for dynamic height */
+.card-uiverse .reveal-text {
+  width: 90%;
+  text-align: center;
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Collapsed */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 
+    grid-template-rows 1s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.card-uiverse:hover .reveal-text {
+  transition: 
+    grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  grid-template-rows: 1fr;
+  /* Expanded */
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 16px;
+}
+
+.card-uiverse .reveal-text-content {
+  min-height: 0;
+  /* Required for grid-row transition */
+  overflow: hidden;
+}
+
+.card-uiverse .designation {
+  font-size: 10px;
+  font-weight: 800;
+  color: #f1d45c;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  display: block;
+  margin-bottom: 8px;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-uiverse:hover .designation {
+  letter-spacing: 3px;
+}
+
+.card-uiverse .bio {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 220px;
+  margin: 0 auto 10px;
+}
+
+.card-uiverse .house-number {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-uiverse:hover .house-number {
+  letter-spacing: 5px;
+}
+
+/* Connect Button Base */
+.card-uiverse .bottom-actions {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.card-uiverse:hover .bottom-actions {
+  opacity: 1;
+}
+
+/* Display Pic Background */
+.card-uiverse .avatar-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.35;
+  /* Subtle background visibility */
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-uiverse:hover .avatar-bg {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.1;
+  filter: blur(8px) brightness(0.6);
+  transform: scale(1.1);
+}
+
+.card-uiverse .trail {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-uiverse:hover .trail {
+  animation: trail 1s ease-in-out;
+}
+
+@keyframes trail {
+  0% {
+    background: linear-gradient(90deg, rgba(241, 212, 92, 0) 90%, rgba(241, 212, 92, 0.3) 100%);
+    opacity: 0;
+  }
+
+  30% {
+    background: linear-gradient(90deg, rgba(241, 212, 92, 0) 70%, rgba(241, 212, 92, 0.3) 100%);
+    opacity: 1;
+  }
+
+  70% {
+    background: linear-gradient(90deg, rgba(241, 212, 92, 0) 70%, rgba(241, 212, 92, 0.3) 100%);
+    opacity: 1;
+  }
+
+  95% {
+    background: linear-gradient(90deg, rgba(241, 212, 92, 0) 90%, rgba(241, 212, 92, 0.3) 100%);
+    opacity: 0;
+  }
+}

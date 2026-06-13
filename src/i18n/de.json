@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "home": "Start",
+    "community": "Community",
+    "clubs": "Clubs",
+    "events": "Events",
+    "daily": "Daily",
+    "dashboard": "Deine Aktivität",
+    "account": "Konto",
+    "login": "Anmelden",
+    "signIn": "Anmelden",
+    "logOut": "Abmelden",
+    "residentRole": "Bewohner"
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "submit": "Absenden",
+    "search": "Suchen",
+    "toggleTheme": "Design wechseln",
+    "toggleMenu": "Menü öffnen",
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus",
+    "language": "Sprache"
+  },
+  "landing": {
+    "hero": {
+      "tagline": "VERBINDEN • ZUSAMMENARBEITEN • DAZUGEHÖREN",
+      "headlinePart1": "Wo",
+      "headlineAccent": "Communities",
+      "headlinePart3": "sich treffen.",
+      "subtext": "Tritt Clubs bei, veranstalte Events und bleibe verbunden mit einer wachsenden Community, die deine Interessen teilt.",
+      "ctaDashboard": "Dashboard",
+      "ctaBrowseClubs": "Clubs durchsuchen",
+      "ctaJoinNow": "Jetzt beitreten",
+      "ctaExplore": "Entdecken",
+      "sphereDescription": "Tritt diesem exklusiven Club bei, um dich mit Gleichgesinnten zu vernetzen und Teil einer lebendigen Community zu werden.",
+      "ctaViewClubs": "Clubs ansehen",
+      "ctaJoinClub": "Club beitreten",
+      "loginPromptJoinClubs": "Bitte melde dich an, um Clubs beizutreten. Nur Arrivio-Mitglieder können diese Aktion ausführen."
+    },
+    "why": {
+      "badge": "Warum Arrivio",
+      "titlePart1": "Gebaut für",
+      "titlePart2": "Zugehörigkeit.",
+      "subhead": "Kein weiteres soziales Netzwerk — eine Plattform für Communities, die gemeinsam wachsen wollen.",
+      "features": {
+        "communities": {
+          "title": "Echte Communities",
+          "badge": "Beitreten · Entdecken",
+          "subtitle": "Tritt Clubs bei, die um geteilte Leidenschaften gebaut sind — nicht um Algorithmen. Jede Gruppe wird von Menschen moderiert."
+        },
+        "events": {
+          "title": "Events, die zählen",
+          "badge": "Verbinden · Teilnehmen",
+          "subtitle": "Von intimen Workshops bis zu stadtweiten Treffen — finde und veranstalte Events, die Menschen IRL zusammenbringen."
+        },
+        "loop": {
+          "title": "Bleib auf dem Laufenden",
+          "badge": "Erkunden · Engagieren",
+          "subtitle": "Arrivio Daily hält dich mit Community-Geschichten, Mitglieder-Highlights und aktuellen Geschehnissen auf dem Laufenden."
+        },
+        "story": {
+          "title": "Deine Geschichte, geteilt",
+          "badge": "Teilen · Inspirieren",
+          "subtitle": "Poste Updates, teile Erfolge und baue deinen Ruf in einer Community auf, die dich tatsächlich beim Namen kennt."
+        }
+      }
+    }
+  }
+}

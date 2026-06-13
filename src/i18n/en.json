@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "home": "Home",
+    "community": "Community",
+    "clubs": "Clubs",
+    "events": "Events",
+    "daily": "Daily",
+    "dashboard": "Your Activity",
+    "account": "Account",
+    "login": "Login",
+    "signIn": "Sign In",
+    "logOut": "Logout",
+    "residentRole": "Resident"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "submit": "Submit",
+    "search": "Search",
+    "toggleTheme": "Toggle theme",
+    "toggleMenu": "Toggle menu",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "language": "Language"
+  },
+  "landing": {
+    "hero": {
+      "tagline": "CONNECT • COLLABORATE • BELONG",
+      "headlinePart1": "Where",
+      "headlineAccent": "Communities",
+      "headlinePart3": "Meet.",
+      "subtext": "Join clubs, host events, and stay connected with a growing community that shares your interests.",
+      "ctaDashboard": "Dashboard",
+      "ctaBrowseClubs": "Browse Clubs",
+      "ctaJoinNow": "Join Now",
+      "ctaExplore": "Explore",
+      "sphereDescription": "Join this exclusive club to connect with like-minded individuals and be part of a thriving community.",
+      "ctaViewClubs": "View Clubs",
+      "ctaJoinClub": "Join the Club",
+      "loginPromptJoinClubs": "Please sign in to join clubs. Only Arrivio members can perform this action."
+    },
+    "why": {
+      "badge": "Why Arrivio",
+      "titlePart1": "Built for",
+      "titlePart2": "belonging.",
+      "subhead": "Not another social network — a platform designed for communities that want to grow together.",
+      "features": {
+        "communities": {
+          "title": "Real communities",
+          "badge": "Join · Discover",
+          "subtitle": "Join clubs built around shared passions — not algorithms. Every group is human-moderated."
+        },
+        "events": {
+          "title": "Events that matter",
+          "badge": "Connect · Attend",
+          "subtitle": "From intimate workshops to city-wide meetups, find and host events that bring people together IRL."
+        },
+        "loop": {
+          "title": "Stay in the loop",
+          "badge": "Explore · Engage",
+          "subtitle": "Arrivio Daily keeps you updated with community stories, member highlights, and what's happening now."
+        },
+        "story": {
+          "title": "Your story, shared",
+          "badge": "Share · Inspire",
+          "subtitle": "Post updates, share wins, and build your reputation in a community that actually knows your name."
+        }
+      }
+    }
+  }
+}

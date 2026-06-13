@@ -1,16 +1,45 @@
-# React + Vite
+# arrivio-community
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Arrivio community platform — a React 19 + Vite 7 app for clubs, events, and member stories.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # Vite dev server with HMR
+npm run build    # Production build → dist/
+npm run preview  # Preview the production build locally
+npm run lint     # ESLint
+npm run test     # Vitest (run once)
+npm run test:ui  # Vitest watch UI
+```
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+  App.jsx             # router + layouts
+  main.jsx            # entry
+  index.css           # Tailwind 4 + theme tokens
+  assets/             # images bundled with the app
+  components/         # shared UI (cards, navs, modals, hero, sphere carousel)
+    ui/               # leaf primitives (buttons, dropdowns, stars)
+  context/            # AuthContext, ThemeContext, LanguageContext
+  data/               # static seed data (cities, clubs, events, posts, member intros)
+  hooks/              # useCommunityEvents, useMemberIntros
+  i18n/               # en.json / de.json
+  pages/              # route-level pages (lazy-loaded in App.jsx)
+  test/               # vitest setup
+  utils/              # cn() + small helpers
+public/               # favicon, anything served as-is
+```
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Aligned with `arrivio-b2b`: react 19.2, vite 7.3, tailwindcss 4.2 (via `@tailwindcss/vite`), react-router-dom 7.13, framer-motion 12.35, lucide-react. Extras unique to community: `three` + `@react-three/fiber` + `@react-three/drei` (Hero globe), `lenis` (smooth scroll), `styled-components` (a few legacy components).
+
+## Notes
+
+- Auth is currently mocked in `context/AuthContext.jsx`. Wire to real Supabase before launch.
+- The Hero `SphereCarousel` reads images from `src/assets/globe/*.jpg`; that folder is not yet populated.
+- Per-route code-splitting via `React.lazy` + manual rollup chunks (react / three / motion / icons vendors).

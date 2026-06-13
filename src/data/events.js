@@ -1,0 +1,135 @@
+const yogaImageUrl = new URL('../assets/yoga.jpg', import.meta.url).href;
+const potteryImageUrl = new URL('../assets/pottery.jpg', import.meta.url).href;
+
+export const EVENTS_DATA = [
+    {
+        id: 1,
+        title: "Digital Art Workshop",
+        description: "Hands-on session to learn modern digital illustration techniques.",
+        city: "Berlin",
+        date: "Oct 24",
+        day: "24",
+        month: "Oct",
+        time: "10:00 AM - 2:00 PM",
+        location: "Creative Hub, Suite 4",
+        category: "Workshop",
+        image: "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&q=80&w=800",
+        rsvaCount: 45,
+        price: "Free"
+    },
+    {
+        id: 2,
+        title: "Product Design Mixer",
+        description: "Meet designers, swap ideas, and find collaborators over drinks.",
+        city: "Munich",
+        date: "Oct 28",
+        day: "28",
+        month: "Oct",
+        time: "6:30 PM - 9:00 PM",
+        location: "The Rooftop Lounge",
+        category: "Networking",
+        image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800",
+        rsvaCount: 120,
+        price: "$15"
+    },
+    {
+        id: 3,
+        title: "Web3 Future Summit",
+        description: "Talks and panels on the next wave of decentralized products.",
+        city: "Frankfurt",
+        date: "Nov 02",
+        day: "02",
+        month: "Nov",
+        time: "9:00 AM - 5:00 PM",
+        location: "Grand Convention Center",
+        category: "Conference",
+        image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=800",
+        rsvaCount: 350,
+        price: "$49"
+    },
+    {
+        id: 4,
+        title: "Zen Yoga Session",
+        description: "A calm morning flow to reset your body and mind.",
+        city: "Hamburg",
+        date: "Nov 05",
+        day: "05",
+        month: "Nov",
+        time: "7:00 AM - 8:30 AM",
+        location: "East Park Green",
+        category: "Wellness",
+        image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=800",
+        rsvaCount: 25,
+        price: "Free"
+    },
+    {
+        id: 5,
+        title: "Startup Weekend",
+        description: "Pitch, build, and demo with a team in one intense weekend.",
+        city: "Berlin",
+        date: "Oct 24",
+        day: "24",
+        month: "Oct",
+        time: "6:00 PM - 10:00 PM",
+        location: "Launchpad Arena",
+        category: "Startup",
+        image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=1200",
+        rsvaCount: 88,
+        price: "Free"
+    },
+    {
+        id: 6,
+        title: "Urban Photography Walk",
+        description: "Golden-hour walk with prompts to level up your street shots.",
+        city: "Cologne",
+        date: "Oct 25",
+        day: "25",
+        month: "Oct",
+        time: "8:00 PM - 11:00 PM",
+        location: "Vintage Cinema Hall",
+        category: "Art",
+        image: "https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&q=80&w=1200",
+        rsvaCount: 56,
+        price: "Free"
+    },
+    {
+        id: 7,
+        title: "Yoga in the Park",
+        description: "Fresh-air stretching and breathwork with a friendly group.",
+        city: "Heidelberg",
+        date: "Nov 01",
+        day: "01",
+        month: "Nov",
+        time: "5:00 PM - 6:00 PM",
+        location: "East Park Green",
+        category: "Wellness",
+        image: yogaImageUrl,
+        rsvaCount: 75,
+        price: "Free"
+    },
+    {
+        id: 8,
+        title: "Pottery Workshop",
+        description: "Learn the basics of clay shaping and take home your piece.",
+        city: "Munich",
+        date: "Nov 05",
+        day: "05",
+        month: "Nov",
+        time: "11:00 AM - 1:00 PM",
+        location: "LaunchPad Arena",
+        category: "Art",
+        image: potteryImageUrl,
+        rsvaCount: 90,
+        price: "$10"
+    }
+];
+
+export const EVENT_CATEGORIES = [
+    "All",
+    "Workshop",
+    "Networking",
+    "Conference",
+    "Wellness",
+    "Startup",
+    "Art"
+];
